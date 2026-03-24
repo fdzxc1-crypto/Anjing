@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Mamang Hosttz - Jasteb & Unchek Official</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+      padding: 1.5rem 1rem 2.5rem;
+      color: #f0f3fa;
+    }
+
+    /* container utama */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      background: #ffb347;
+      background: linear-gradient(135deg, #ffb347, #ff8c00);
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #0a0f1e;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(255,140,0,0.3);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      background: linear-gradient(120deg, #FFF5E0, #FFD966);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      margin-bottom: 0.5rem;
+    }
+
+    .sub {
+      font-size: 1rem;
+      color: #b9c7e0;
+      border-top: 1px solid rgba(255,215,0,0.3);
+      display: inline-block;
+      padding-top: 0.5rem;
+    }
+
+    /* kategori section */
+    .section {
+      background: rgba(15, 22, 40, 0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1.5rem 1rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid rgba(255, 200, 100, 0.25);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+
+    .section:hover {
+      border-color: rgba(255, 180, 60, 0.5);
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border-left: 5px solid #ffaa33;
+      padding-left: 1rem;
+    }
+
+    .section-title span:first-child {
+      background: linear-gradient(130deg, #FFD966, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tagline {
+      font-size: 0.8rem;
+      background: #1e2a3e80;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      color: #ffcd94;
+    }
+
+    /* grid produk */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.8rem;
+    }
+
+    /* kartu produk */
+    .card {
+      background: #10172cee;
+      border-radius: 1.5rem;
+      padding: 1rem 1rem 1.2rem;
+      transition: all 0.25s ease;
+      border: 1px solid #2a3650;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #f0a500;
+      box-shadow: 0 18px 30px -8px black;
+      background: #121a33;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFE6B3, #FFC857);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-produk {
+      font-size: 1rem;
+      font-weight: 500;
+      background: #1f2a44;
+      display: inline-block;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      margin: 0.6rem 0;
+      color: #ffeaac;
+    }
+
+    .desc {
+      font-size: 0.85rem;
+      color: #b9c7e6;
+      margin: 0.5rem 0;
+      line-height: 1.3;
+    }
+
+    .btn-buy {
+      width: 100%;
+      background: linear-gradient(95deg, #25D366, #128C7E);
+      border: none;
+      padding: 0.8rem 0;
+      font-weight: bold;
+      font-size: 1rem;
+      border-radius: 60px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.8rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,200,0.2);
+    }
+
+    .btn-buy:hover {
+      background: linear-gradient(95deg, #20b859, #0f6e62);
+      transform: scale(0.98);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    /* info tambahan + link grup */
+    .info-box {
+      background: #0b1022e0;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      margin: 2rem 0 1.5rem;
+      border-left: 6px solid #ffaa33;
+    }
+
+    .info-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      color: #ffd966;
+    }
+
+    .list-promo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .promo-item {
+      background: #1f2a48;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .link-grup {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .wa-link {
+      background: #2c3e66;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .wa-link:hover {
+      background: #ffaa33;
+      color: #0a0f1e;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      opacity: 0.7;
+      border-top: 1px solid #2a3455;
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .section-title {
+        font-size: 1.3rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-buy {
+        padding: 0.7rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="badge">⭐ MAMANG HOSTTZ OFFICIAL ⭐</div>
+    <h1>JASTEB VVIP || UNCHEK FRESH</h1>
+    <div class="sub">MURNI BERKUALITAS • PROSES CEPAT • TERPERCAYA</div>
+  </div>
+
+  <!-- SECTION JASTEB -->
+  <div class="section">
+    <div class="section-title">
+      <span>🔥 JASTEB VVIP MURNI || MAMANG HOST</span>
+      <span class="tagline">💎 100% Reseller Ori</span>
+    </div>
+    <div class="product-grid" id="jasteb-list"></div>
+  </div>
+
+  <!-- SECTION UNCHEK -->
+  <div class="section">
+    <div class="section-title">
+      <span>🍃 UNCHEK FRESH MURNI || MAMANG HOST</span>
+      <span class="tagline">✨ PREMIUM FRESH QUALITY</span>
+    </div>
+    <div class="product-grid" id="unchek-list"></div>
+  </div>
+
+  <!-- INFO TAMBAHAN & LAYANAN LAINNYA -->
+  <div class="info-box">
+    <h3>📌 MAMANG-HOSTTZ OPEN ORDER</h3>
+    <div class="list-promo">
+      <span class="promo-item">✨ Unchek fresh</span>
+      <span class="promo-item">✨ Jasteb VVIP</span>
+      <span class="promo-item">✨ Murid jasteb 10k</span>
+      <span class="promo-item">✨ Pt jasteb 20k</span>
+      <span class="promo-item">✨ Team jasteb 25k</span>
+      <span class="promo-item">✨ Marga jasteb 50k</span>
+      <span class="promo-item">🎁 Dan lain - lain</span>
+    </div>
+    <p style="margin: 10px 0 8px; font-weight: 500;">💬 Keuntungan? Banyak chat wa admin!! Langsung nego dan dapatkan harga spesial reseller.</p>
+    <div class="link-grup">
+      <a href="https://chat.whatsapp.com/Dj5Lnn2Yfkl5FrAnzqhTFo?mode=gi_t" target="_blank" rel="noopener noreferrer" class="wa-link">🌐 LINK GRUP LADANG JASTEB</a>
+      <a href="https://whatsapp.com/channel/0029Vb623yiCxoB4hm65qt0G" target="_blank" rel="noopener noreferrer" class="wa-link">⭐ LINK GRUP TESTIMONI</a>
+      <a href="https://wa.me/6283862681474?text=Halo%20Mamang%20Hosttz%2C%20saya%20mau%20tanya%20produk%20dan%20harga%20terbaru" target="_blank" class="wa-link">📞 ADMIN (KLIK LANGSUNG WA)</a>
+    </div>
+  </div>
+  <footer>
+    © Mamang Hosttz - Jasteb & Unchek Premium | Tekan tombol BUY untuk order otomatis via WhatsApp
+  </footer>
+</div>
+
+<script>
+  // Data produk Jasteb sesuai list
+  const jastebProducts = [
+    { price: "10K", detail: "100+ RES", keterangan: "Jasteb VVIP Murni" },
+    { price: "15K", detail: "150+ RES", keterangan: "Jasteb VVIP Murni" },
+    { price: "20K", detail: "200+ RES", keterangan: "Jasteb VVIP Murni" },
+    { price: "25K", detail: "250+ RES", keterangan: "Jasteb VVIP Murni" },
+    { price: "30K", detail: "300+ RES", keterangan: "Jasteb VVIP Murni" },
+    { price: "35K", detail: "350+ RES", keterangan: "Jasteb VVIP Murni" },
+    { price: "40K", detail: "400+ RES", keterangan: "Jasteb VVIP Murni" },
+    { price: "45K", detail: "450+ RES", keterangan: "Jasteb VVIP Murni" },
+    { price: "50K", detail: "500+ RES", keterangan: "Jasteb VVIP Murni" }
+  ];
+
+  // Data produk Unchek
+  const unchekProducts = [
+    { price: "10K", detail: "25 UNCHEK", keterangan: "Fresh Murni" },
+    { price: "15K", detail: "35 UNCHEK", keterangan: "Fresh Murni" },
+    { price: "20K", detail: "45 UNCHEK", keterangan: "Fresh Murni" },
+    { price: "25K", detail: "55 UNCHEK", keterangan: "Fresh Murni" },
+    { price: "30K", detail: "65 UNCHEK", keterangan: "Fresh Murni" },
+    { price: "35K", detail: "75 UNCHEK", keterangan: "Fresh Murni" },
+    { price: "40K", detail: "85 UNCHEK", keterangan: "Fresh Murni" },
+    { price: "45K", detail: "95 UNCHEK", keterangan: "Fresh Murni" },
+    { price: "50K", detail: "100+ UNCHEK", keterangan: "Fresh Murni" }
+  ];
+
+  // Nomor tujuan (083862681474) format internasional 62
+  const WA_NUMBER = "6283862681474";
+
+  // Fungsi untuk membuat pesan WA berdasarkan tipe produk (Jasteb / Unchek) dan data item
+  function getWhatsAppMessage(productType, price, detail) {
+    // productType: "Jasteb" atau "Unchek"
+    // sesuai permintaan: "Bang mau beli Jasteb atau Bang mau beli Unchek harga 5k nama dan harga sesuai produk"
+    // Contoh format: "Bang mau beli Jasteb 10K (100+ RES)"
+    if (productType === "Jasteb") {
+      return `Bang mau beli Jasteb ${price} (${detail})`;
+    } else {
+      return `Bang mau beli Unchek ${price} (${detail})`;
+    }
+  }
+
+  // Fungsi redirect ke WA dengan pesan terisi
+  function buyNow(productType, price, detail) {
+    const message = getWhatsAppMessage(productType, price, detail);
+    // encode pesan untuk URL
+    const encodedMessage = encodeURIComponent(message);
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodedMessage}`;
+    window.open(waUrl, '_blank');
+  }
+
+  // Render produk Jasteb ke dalam grid
+  const jastebContainer = document.getElementById('jasteb-list');
+  if (jastebContainer) {
+    jastebProducts.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="price">💰 ${prod.price}</div>
+        <div class="detail-produk">📦 ${prod.detail}</div>
+        <div class="desc">✨ ${prod.keterangan} | AUTO RESELLER READY</div>
+        <button class="btn-buy" data-type="Jasteb" data-price="${prod.price}" data-detail="${prod.detail}">
+          🛒 BELI SEKARANG
+        </button>
+      `;
+      jastebContainer.appendChild(card);
+    });
+  }
+
+  // Render produk Unchek
+  const unchekContainer = document.getElementById('unchek-list');
+  if (unchekContainer) {
+    unchekProducts.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="price">💎 ${prod.price}</div>
+        <div class="detail-produk">🍃 ${prod.detail}</div>
+        <div class="desc">✅ ${prod.keterangan} | UNCHEK PREMIUM FRESH</div>
+        <button class="btn-buy" data-type="Unchek" data-price="${prod.price}" data-detail="${prod.detail}">
+          🛒 BELI SEKARANG
+        </button>
+      `;
+      unchekContainer.appendChild(card);
+    });
+  }
+
+  // Event listener untuk semua tombol beli (delegation)
+  document.body.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-buy');
+    if (!btn) return;
+
+    const productType = btn.getAttribute('data-type');
+    const price = btn.getAttribute('data-price');
+    const detail = btn.getAttribute('data-detail');
+
+    if (productType && price && detail) {
+      buyNow(productType, price, detail);
+    } else {
+      // fallback jika data tidak lengkap (seharusnya tidak terjadi)
+      console.warn("Data produk tidak lengkap");
+    }
+  });
+
+  // Tambahan untuk memberikan efek hover mobile friendly
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.addEventListener('touchstart', function() {
+      // hanya sentuhan ringan untuk feedback mobile
+    });
+  });
+</script>
+</body>
+</html>
